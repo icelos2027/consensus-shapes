@@ -2,7 +2,7 @@
 // VERSION 和 FONTS 两行由 build.py 按内容写入，不要手改。
 // 同一个 github.io 域名下还有别的 app，它们的缓存也在这里，所以只清理本 app 自己的旧版本（前缀相同的）。
 const PREFIX = 'consensus-shapes-';
-const VERSION = 'fd640894c7';
+const VERSION = 'bce0de7716';
 const FONTS = ["body-0.woff2", "body-10.woff2", "body-11.woff2", "body-12.woff2", "body-13.woff2", "body-256.woff2", "body-257.woff2", "body-26.woff2", "body-27.woff2", "body-28.woff2", "body-29.woff2", "body-3.woff2", "body-30.woff2", "body-31.woff2", "body-32.woff2", "body-36.woff2", "body-4.woff2", "body-5.woff2", "body-6.woff2", "body-7.woff2", "body-71.woff2", "body-8.woff2", "body-9.woff2", "mono-0.woff2"];
 const CACHE = PREFIX + VERSION;
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', ...FONTS.map(f => 'fonts/' + f)];

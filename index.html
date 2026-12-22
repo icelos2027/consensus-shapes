@@ -98,8 +98,8 @@ h1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }
 p { margin: 0; }
 .mono { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
 
-.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 14px 10px; border-bottom: 1px solid var(--border); }
-.brand { color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: 0.08em; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 5px 4px; border-bottom: 1px solid var(--border); }
+.brand { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: 0.08em; }
 .crumb { font-family: var(--font-data); font-size: 0.8125rem; color: var(--muted); }
 
 /* 目录 */
@@ -148,7 +148,7 @@ details.more summary { cursor: pointer; color: var(--accent-strong); font-size: 
 .pager a { text-decoration: none; display: flex; flex-direction: column; color: var(--text); }
 .pager a .k { font-size: 0.75rem; color: var(--muted); }
 .pager .next { text-align: right; }
-.pager .mid { justify-content: center; min-height: 44px; text-align: center; }
+.pager .mid { justify-content: center; min-height: 44px; min-width: 48px; text-align: center; }
 
 /* 画面里的元素：只引用令牌，深浅主题一起变 */
 .frame { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
