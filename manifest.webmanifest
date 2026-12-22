@@ -1,0 +1,15 @@
+{
+  "name": "默契的形状",
+  "short_name": "默契的形状",
+  "description": "十间小展室，每间用一张可以拖动或点选的图讲一件关于共识和规范的事",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2ede5",
+  "theme_color": "#f2ede5",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

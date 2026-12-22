@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>默契的形状</title>
+<meta name="description" content="十间小展室，每间用一张可以拖动或点选的图讲一件关于共识和规范的事">
+<meta name="theme-color" content="#f2ede5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1b17" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="默契的形状">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-257.woff2) format("woff2");font-display:swap;unicode-range:U+2192}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-256.woff2) format("woff2");font-display:swap;unicode-range:U+201c,U+201d,U+ff08,U+ff09,U+ff0c,U+ff1a,U+ff1b,U+ff1f}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-71.woff2) format("woff2");font-display:swap;unicode-range:U+3000}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-36.woff2) format("woff2");font-display:swap;unicode-range:U+9608}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-32.woff2) format("woff2");font-display:swap;unicode-range:U+9e5c}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-31.woff2) format("woff2");font-display:swap;unicode-range:U+5300,U+77e9,U+8c0e}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-30.woff2) format("woff2");font-display:swap;unicode-range:U+53e0,U+5938,U+6328,U+6735,U+94fe}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-29.woff2) format("woff2");font-display:swap;unicode-range:U+51ef,U+5c4f,U+6697,U+67dc,U+6d45,U+6dc0,U+7855,U+9605,U+9875}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-28.woff2) format("woff2");font-display:swap;unicode-range:U+4f26,U+4f2a,U+5269,U+5708,U+5cf0,U+60ef,U+624e,U+62df,U+6982,U+6a2a,U+6c9f,U+75c7,U+7f29,U+865a,U+8bef,U+8bfa,U+8d1d,U+8d56,U+9012,U+95ed,U+9635,U+9690,U+9759,U+9ea6}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-27.woff2) format("woff2");font-display:swap;unicode-range:U+4e4c,U+4e60,U+4eea,U+5170,U+5199,U+51b2,U+536b,U+538b,U+542c,U+56ed,U+56f4,U+56fe,U+5757,U+591f,U+592b,U+5965,U+5bbd,U+5e93,U+5f55,U+5ff5,U+6001,U+613f,U+6258,U+62e9,U+6362,U+6838,U+6c47,U+6d4b,U+72b6,U+72ec,U+753b,U+793c,U+79bb,U+79c1,U+79d8,U+7b80,U+7eb3,U+7ec6,U+7ec8,U+7f57,U+8111,U+89c9,U+8bb2,U+8bc9,U+8bfb,U+8c01,U+8c22,U+8f6e,U+9519,U+9636,U+9669,U+987f,U+9884,U+996e,U+9f50}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-26.woff2) format("woff2");font-display:swap;unicode-range:U+4e0e,U+4e1c,U+4e24,U+4e2a,U+4e3a,U+4e48,U+4e86,U+4e89,U+4e8e,U+4ece,U+4eec,U+4ef7,U+4f17,U+4f1a,U+4f20,U+4f53,U+4f59,U+4f60,U+513f,U+514b,U+5173,U+5185,U+51b3,U+51b5,U+51c6,U+51e0,U+51fa,U+5218,U+5219,U+522b,U+52a8,U+52b3,U+534f,U+5360,U+5374,U+53c2,U+53cc,U+53d1,U+53d8,U+53ea,U+53f7,U+5408,U+540c,U+540e,U+5458,U+56de,U+56e2,U+56f0,U+58f0,U+5904,U+5907,U+590d,U+5b66,U+5b83,U+5b9e,U+5bb6,U+5bf9,U+5c14,U+5c40,U+5e03,U+5e26,U+5e76,U+5e94,U+5f00,U+5f20,U+5f3a,U+5f53,U+603b,U+624d,U+62a5,U+62c5,U+636e,U+6570,U+65ad,U+65e0,U+65f6,U+663e,U+673a,U+6761,U+6765,U+6784,U+679c,U+67e5,U+6807,U+6837,U+6ca1,U+6e38,U+6ee1,U+70b9,U+73b0,U+7535,U+771f,U+7740,U+786e,U+79cd,U+79ef,U+7c7b,U+7ea6,U+7ea7,U+7ebf,U+7ec4,U+7ecf,U+7ed3,U+7edf,U+7ef4,U+7fa4,U+81f4,U+8303,U+8425,U+8868,U+88c5,U+89c1,U+89c2,U+89c4,U+8ba1,U+8ba4,U+8ba9,U+8bb8,U+8bba,U+8bbe,U+8bc1,U+8bc6,U+8bdd,U+8bf4,U+8c03,U+8d39,U+8f83,U+8fb9,U+8fbe,U+8fc7,U+8fd8,U+8fd9,U+8fdb,U+8fdc,U+8fde,U+9002,U+9009,U+91cc,U+957f,U+95e8,U+95ee,U+95f4,U+9645,U+968f,U+96be,U+9898,U+98ce,U+9a6c,U+9a8c}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-13.woff2) format("woff2");font-display:swap;unicode-range:U+5f08}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-12.woff2) format("woff2");font-display:swap;unicode-range:U+67c4,U+8475}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-11.woff2) format("woff2");font-display:swap;unicode-range:U+66ae,U+6977,U+9699}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-10.woff2) format("woff2");font-display:swap;unicode-range:U+731c,U+745f}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-9.woff2) format("woff2");font-display:swap;unicode-range:U+53c9,U+5eb8}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-8.woff2) format("woff2");font-display:swap;unicode-range:U+574e,U+5951,U+5bf8,U+5d14,U+5f17,U+6247,U+67d4,U+7433,U+8328,U+9177}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-7.woff2) format("woff2");font-display:swap;unicode-range:U+4e59,U+5076,U+5f7c,U+6084,U+632a,U+6846,U+6d82,U+7070,U+7c97,U+7d2b,U+83f2,U+8482,U+971e}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-5.woff2) format("woff2");font-display:swap;unicode-range:U+4e39,U+4e4e,U+4eab,U+4f0a,U+4f30,U+500d,U+5192,U+52d2,U+5371,U+53e5,U+53f3,U+54c8,U+54ea,U+5510,U+585e,U+600e,U+6311,U+6389,U+6c89,U+6cbf,U+7a7f,U+7b54,U+7bc7,U+7ffb,U+805a,U+8861,U+8863,U+8ddd,U+8ddf,U+8de8,U+9644}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-6.woff2) format("woff2");font-display:swap;unicode-range:U+4f2f,U+4f34,U+504f,U+552f,U+58a8,U+5e1d,U+6162,U+6234,U+62d6,U+65c1,U+66fc,U+66ff,U+6717,U+6d1b,U+6df7,U+7126,U+71d5,U+7532,U+7687,U+7a46,U+8033,U+8c8c,U+8d6b,U+9677,U+9694,U+96c5,U+9ed8}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-3.woff2) format("woff2");font-display:swap;unicode-range:U+3001,U+3002,U+300a,U+300b,U+4e00,U+4e09,U+4e0a,U+4e0b,U+4e0d,U+4e2d,U+4e3b,U+4e4b,U+4e5f,U+4e8b,U+4e8c,U+4e9b,U+4ea4,U+4eba,U+4ed6,U+4ee3,U+4ee5,U+4ef6,U+4efb,U+4f46,U+4f4d,U+4f5c,U+4fdd,U+4fe1,U+503c,U+505a,U+5143,U+5148,U+5149,U+5168,U+516c,U+5171,U+5176,U+5177,U+518d,U+5206,U+5217,U+5230,U+524d,U+529b,U+52a0,U+5316,U+5341,U+539f,U+53bb,U+53c8,U+53cd,U+53d6,U+53e3,U+53ef,U+53f0,U+5404,U+540d,U+5411,U+544a,U+548c,U+5546,U+56db,U+56e0,U+5728,U+5730,U+578b,U+589e,U+5916,U+591a,U+5927,U+597d,U+5b50,U+5b89,U+5b8c,U+5b9a,U+5c0f,U+5c11,U+5c31,U+5c55,U+5c71,U+5de5,U+5df1,U+5e38,U+5e73,U+5e74,U+5ea6,U+5f0f,U+5f15,U+5f62,U+5f88,U+5f97,U+5fb7,U+5fc3,U+6027,U+60c5,U+60f3,U+610f,U+6210,U+6211,U+6216,U+6240,U+624b,U+6279,U+628a,U+62c9,U+63a5,U+63a8,U+6536,U+6539,U+653e,U+6574,U+6587,U+65af,U+65b0,U+65b9,U+65bd,U+65e5,U+660e,U+6613,U+662f,U+66f4,U+6700,U+6709,U+670d,U+671f,U+672c,U+6797,U+683c,U+6848,U+6b21,U+6b63,U+6b64,U+6b65,U+6bcf,U+6bd4,U+6c34,U+6cb3,U+6cd5,U+6d3b,U+6d41,U+6df1,U+7136,U+7269,U+7279,U+7387,U+7406,U+751f,U+7528,U+7531,U+754c,U+767e,U+7684,U+76ee,U+76f4,U+76f8,U+770b,U+77e5,U+7814,U+793e,U+79d1,U+7a0b,U+7a76,U+7acb,U+7b2c,U+7b49,U+7b56,U+8001,U+8005,U+800c,U+80fd,U+81ea,U+8272,U+884c,U+88ab,U+897f,U+8981,U+89e3,U+8d70,U+8d77,U+8eab,U+8fd1,U+901a,U+9053,U+90a3,U+90e8,U+90fd,U+91cd,U+91cf,U+96c6,U+9700,U+9762,U+9ad8}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-4.woff2) format("woff2");font-display:swap;unicode-range:U+4e14,U+4e45,U+4e5d,U+4e92,U+4ec0,U+4ecd,U+4ee4,U+4f4f,U+4f55,U+4f8b,U+4f9d,U+5019,U+505c,U+50cf,U+516b,U+516d,U+5207,U+5224,U+5347,U+534a,U+535a,U+5361,U+53e6,U+5468,U+56fa,U+5747,U+5947,U+5957,U+59cb,U+5a01,U+5b57,U+5b58,U+5b69,U+5ba3,U+5ba4,U+5bb9,U+5bc6,U+5c3c,U+5de6,U+5dee,U+5e0c,U+5e8f,U+5f80,U+606f,U+627e,U+6309,U+6392,U+6545,U+666e,U+675f,U+67d0,U+6821,U+6a21,U+6b62,U+6bb5,U+6ce2,U+7248,U+724c,U+7559,U+7565,U+773c,U+77ed,U+793a,U+79fb,U+7a7a,U+7a81,U+7ad9,U+7b97,U+7c73,U+7d20,U+7f3a,U+7f6e,U+82f1,U+85cf,U+8a00,U+8c61,U+8d85,U+8d8a,U+8db3,U+9047,U+914d,U+9152,U+963f,U+964d,U+975e,U+9760,U+97f3}
+@font-face{font-family:"LXGW WenKai GB Screen";src:url(fonts/body-0.woff2) format("woff2");font-display:swap;unicode-range:U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2a,U+2b,U+2c,U+2d,U+2e,U+2f,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3a,U+3b,U+3c,U+3d,U+3e,U+3f,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4a,U+4b,U+4c,U+4d,U+4e,U+4f,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5a,U+5b,U+5c,U+5d,U+5e,U+5f,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6a,U+6b,U+6c,U+6d,U+6e,U+6f,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7a,U+7b,U+7c,U+7d,U+b7,U+d7}
+@font-face{font-family:"LXGW WenKai Mono GB Screen";src:url(fonts/mono-0.woff2) format("woff2");font-display:swap;unicode-range:U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2a,U+2b,U+2c,U+2d,U+2e,U+2f,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3a,U+3b,U+3c,U+3d,U+3e,U+3f,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4a,U+4b,U+4c,U+4d,U+4e,U+4f,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5a,U+5b,U+5c,U+5d,U+5e,U+5f,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6a,U+6b,U+6c,U+6d,U+6e,U+6f,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7a,U+7b,U+7c,U+7d}
+</style>
+<style>
+/* 版式：一组小展室。目录页是四组十张小图，两列；每间一屏：标题 → 一句核心 → 画面 → 读数 → 唯一的手柄 → 多说一点（收起）→ 翻页。
+   配色沿用燕麦（默认）/ 暮紫，各有浅深两套；只用一个强调色，强调色只画每间的核心量；字体只用霞鹜文楷（简体）；无动画。 */
+:root {
+  color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #f2ede5;
+  --surface: #faf7f2;
+  --text: #3a332b;
+  --muted: #675e52;
+  --border: #e0d6c7;
+  --accent: #7e6447;
+  --accent-strong: #5e4a34;
+  --focus: #5f7a94;
+  --font-body: 'LXGW WenKai GB Screen', 'LXGW WenKai', 'Kaiti SC', 'STKaiti', 'PingFang SC', sans-serif;
+  --font-data: 'LXGW WenKai Mono GB Screen', 'LXGW WenKai GB Screen', 'LXGW WenKai', 'Kaiti SC', 'STKaiti', 'PingFang SC', monospace;
+  --r: 8px;
+}
+:root[data-palette="dusk"] {
+  --bg: #eeecf1; --surface: #f8f7fa; --text: #322f3a; --muted: #625e75; --border: #dcd8e3;
+  --accent: #645e80; --accent-strong: #4a4563; --focus: #5c7f8f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1e1b17; --surface: #27231e; --text: #ded6ca; --muted: #b3a898; --border: #3d372f;
+    --accent: #a99174; --accent-strong: #e3cfb2; --focus: #8fa7bd;
+  }
+  :root:not([data-theme="light"])[data-palette="dusk"] {
+    --bg: #1b1a20; --surface: #24232b; --text: #dad7e1; --muted: #ada8bc; --border: #3a3845;
+    --accent: #9890b8; --accent-strong: #d3cdea; --focus: #8fb0bd;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1e1b17; --surface: #27231e; --text: #ded6ca; --muted: #b3a898; --border: #3d372f;
+  --accent: #a99174; --accent-strong: #e3cfb2; --focus: #8fa7bd;
+}
+:root[data-theme="dark"][data-palette="dusk"] {
+  --bg: #1b1a20; --surface: #24232b; --text: #dad7e1; --muted: #ada8bc; --border: #3a3845;
+  --accent: #9890b8; --accent-strong: #d3cdea; --focus: #8fb0bd;
+}
+html[data-size="l"] { font-size: 112.5%; }
+html[data-size="xl"] { font-size: 125%; }
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; animation: none !important; scroll-behavior: auto !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: 1rem; line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.app { max-width: 40em; margin: 0 auto; padding-block: 0 48px; }
+a { color: var(--accent-strong); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }
+p { margin: 0; }
+.mono { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 14px 10px; border-bottom: 1px solid var(--border); }
+.brand { color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: 0.08em; }
+.crumb { font-family: var(--font-data); font-size: 0.8125rem; color: var(--muted); }
+
+/* 目录 */
+.home { display: flex; flex-direction: column; gap: 28px; padding-block: 24px 8px; }
+.home h1 { font-size: 2rem; letter-spacing: 0.08em; line-height: 1.3; }
+.lead { font-size: 1.0625rem; line-height: 1.85; }
+.note { font-size: 0.9375rem; color: var(--muted); }
+.group { display: flex; flex-direction: column; }
+.group-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.group-h h2 { font-size: 1.0625rem; letter-spacing: 0.06em; }
+.group-h span { font-size: 0.8125rem; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; padding-top: 14px; }
+.card { display: flex; flex-direction: column; gap: 4px; color: var(--text); text-decoration: none; }
+.card svg { display: block; width: 100%; height: auto; margin-bottom: 4px; }
+.card .lbl { display: none; }
+.card .t { font-weight: 700; line-height: 1.5; }
+.card .c { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+.card:hover .t { color: var(--accent-strong); }
+.prefs { display: flex; flex-direction: column; gap: 10px; }
+.pref { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.9375rem; }
+.pref > span:first-child { color: var(--muted); min-width: 3em; }
+
+/* 展室 */
+.room { display: flex; flex-direction: column; gap: 14px; padding-block: 18px 8px; }
+.room h1 { font-size: 1.75rem; letter-spacing: 0.08em; line-height: 1.3; }
+.core { font-size: 1.0625rem; line-height: 1.8; }
+.stage { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.stage svg { display: block; width: 100%; height: auto; max-width: 34em; }
+.legend { font-size: 0.8125rem; color: var(--muted); line-height: 1.65; }
+.readout { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 1.0625rem; color: var(--accent-strong); min-height: 1.8em; }
+.ctl { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 12px 14px; max-width: 34em; }
+.ctl-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 0.9375rem; }
+.ctl-h .val { font-family: var(--font-data); font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
+input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.seg { display: flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--bg); }
+.seg button { flex: 1 1 auto; font: inherit; font-size: 0.875rem; line-height: 1.4; min-height: 44px; color: var(--text); background: transparent; border: 0; border-left: 1px solid var(--border); margin-left: -1px; padding: 6px 10px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { font: inherit; font-size: 0.875rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; min-height: 44px; padding: 4px 16px; cursor: pointer; }
+.btn:hover, .seg button:hover { border-color: var(--accent); }
+details.more { border-top: 1px solid var(--border); padding-top: 2px; max-width: 36em; }
+details.more summary { cursor: pointer; color: var(--accent-strong); font-size: 0.9375rem; width: fit-content; min-height: 44px; line-height: 44px; }
+.more-body { display: flex; flex-direction: column; gap: 0.9em; padding-block: 4px 10px; font-size: 0.9375rem; line-height: 1.85; }
+.more-body .src { font-size: 0.8125rem; color: var(--muted); }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: start; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 10px; font-size: 0.9375rem; }
+.pager a { text-decoration: none; display: flex; flex-direction: column; color: var(--text); }
+.pager a .k { font-size: 0.75rem; color: var(--muted); }
+.pager .next { text-align: right; }
+.pager .mid { justify-content: center; min-height: 44px; text-align: center; }
+
+/* 画面里的元素：只引用令牌，深浅主题一起变 */
+.frame { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
+.ink { fill: var(--text); }
+.ink-s { fill: none; stroke: var(--text); }
+.mute { fill: var(--muted); }
+.mute-s { fill: none; stroke: var(--muted); }
+.acc { fill: var(--accent); }
+.acc-s { fill: none; stroke: var(--accent); }
+.hollow { fill: var(--surface); stroke: var(--text); }
+.hollow-a { fill: var(--surface); stroke: var(--accent); }
+.off { fill: var(--border); }
+.axis { fill: none; stroke: var(--border); stroke-width: 1; }
+.lbl { fill: var(--muted); font-family: var(--font-data); font-size: 11.5px; }
+.lbl-a { fill: var(--accent-strong); }
+.under { visibility: hidden; }
+.face { fill: var(--accent); }
+.river { fill: none; stroke: color-mix(in srgb, var(--accent) 52%, var(--surface)); }
+.card .tag { display: none; }
+@media (max-width: 480px) {
+  .home h1 { font-size: 1.625rem; }
+  .room h1 { font-size: 1.4375rem; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><a class="brand" href="#rooms">默契的形状</a><span class="crumb" id="crumb"></span></header>
+  <main id="view"></main>
+</div>
+
+<script>
+'use strict';
+/* ---------- 工具 ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const W = 300, H = 225;
+function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function S(tag, at, par) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
+function T(par, x, y, text, anchor) { const e = S('text', { x, y, class: 'lbl', 'text-anchor': anchor || 'start' }, par); e.textContent = text; return e; }
+function shuffle(arr, r) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+function pickW(w, r) { const sum = w.reduce((a, b) => a + b, 0); let u = r() * sum; for (let k = 0; k < w.length; k++) { u -= w[k]; if (u <= 0) return k; } return w.length - 1; }
+const pct = v => Math.round(v * 100) + '%';
+const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+function base(svg) { svg.innerHTML = ''; S('rect', { x: 0.5, y: 0.5, width: W - 1, height: H - 1, rx: 6, class: 'frame' }, svg); }
+
+/* 九个见面地点（第 1、5 间共用） */
+const SP = [[60, 48], [150, 42], [240, 51], [54, 114], [150, 111], [246, 117], [66, 177], [153, 180], [237, 174]];
+
+/* ---------- 1 谢林点的形成 ---------- */
+const cache1 = {};
+/* 把一群人排成不重叠的一团（向日葵排法） */
+function gather(svg, x, y, n, cls, rad, gap) { for (let i = 0; i < n; i++) { const a = i * 2.399963, d = gap * Math.sqrt(i + 0.5); S('circle', { cx: x + Math.cos(a) * d, cy: y + Math.sin(a) * d, r: rad, class: cls }, svg); } }
+function hist1(seed) {
+  if (cache1[seed]) return cache1[seed];
+  const r = rng(seed * 7919 + 11); let s = SP.map(() => r() * 0.15); const N = 40, out = [];
+  for (let t = 0; t <= 40; t++) {
+    const w = s.map(v => Math.exp(6 * v));
+    const pick = Array.from({ length: N }, () => pickW(w, r));
+    const idx = shuffle([...Array(N).keys()], r); let m = 0;
+    for (let i = 0; i < N; i += 2) if (pick[idx[i]] === pick[idx[i + 1]]) m++;
+    out.push({ s: s.slice(), pick, rate: m / (N / 2) });
+    const c = new Array(SP.length).fill(0); pick.forEach(k => c[k]++);
+    s = s.map((v, k) => v + 0.5 * c[k] / N);
+  }
+  return (cache1[seed] = out);
+}
+function draw1(svg, st) {
+  base(svg); const h = hist1(st.seed)[st.v];
+  const top = h.s.indexOf(Math.max(...h.s)); const lead = h.pick.filter(k => k === top).length / h.pick.length;
+  SP.forEach(([x, y], k) => { const hi = k === top && lead > 0.5; for (let j = 0, n = 1 + Math.min(4, Math.floor(h.s[k] * 1.3)); j < n; j++) S('circle', { cx: x, cy: y, r: 5 + j * 7, class: hi ? 'acc-s' : 'mute-s', 'stroke-width': hi ? 1.2 : 0.9, 'stroke-opacity': 0.75 }, svg); });
+  SP.forEach(([x, y], k) => gather(svg, x, y, h.pick.filter(p => p === k).length, 'ink', 1.9, 4.1));
+  return '第 ' + st.v + ' 轮 · 相遇率 ' + pct(h.rate);
+}
+
+/* ---------- 2 规矩能传几代 ---------- */
+function run2(k, seed) {
+  const r = rng(seed * 131 + 7); const nat = 3.8, G = 12, w = 0.6; let g = [15.5, 15.2, 15.8, 15.4]; const hist = [g.slice()];
+  for (let t = 1; t <= G; t++) {
+    const keep = g.slice(k); const m = keep.length ? mean(keep) : null; const nw = [];
+    for (let i = 0; i < k; i++) { const own = nat + (r() - 0.5) * 1.6; nw.push(m === null ? own : w * m + (1 - w) * own); }
+    const ma = mean(keep.concat(nw));
+    g = keep.map(v => 0.85 * v + 0.15 * ma).concat(nw); hist.push(g.slice());
+  }
+  const means = hist.map(mean); const ex0 = means[0] - nat; let half = null;
+  for (let t = 0; t < means.length; t++) if (means[t] - nat <= ex0 / 2) { half = t; break; }
+  return { hist, means, half, nat, G };
+}
+function draw2(svg, st) {
+  base(svg); const res = run2(st.v + 1, st.seed);
+  const X = t => 30 + t * (250 / res.G), Y = v => 206 - v * (184 / 17);
+  S('line', { x1: 14, x2: 286, y1: Y(res.nat), y2: Y(res.nat), class: 'mute-s', 'stroke-dasharray': '4 4', 'stroke-width': 1 }, svg);
+  T(svg, 16, Y(res.nat) + 21, '一个人独自估计的水平');
+  T(svg, 24, Y(15.5) - 11, '一开始定下的规矩');
+  res.hist.forEach((g, t) => g.forEach(v => S('circle', { cx: X(t), cy: Y(v), r: 2.4, class: 'mute' }, svg)));
+  S('polyline', { points: res.means.map((v, t) => X(t) + ',' + Y(v)).join(' '), class: 'acc-s', 'stroke-width': 2 }, svg);
+  for (let t = 0; t <= res.G; t += 4) T(svg, t === 0 ? 16 : t === res.G ? 288 : X(t), 217, t === 0 ? '开始' : '第 ' + t + ' 代', t === 0 ? 'start' : t === res.G ? 'end' : 'middle');
+  if (Math.abs(res.means[1] - res.nat) < 1) return '到第 1 代，规矩就不在了';
+  return res.half === null ? '12 代以后，规矩还剩一半以上' : '到第 ' + res.half + ' 代，规矩只剩一半';
+}
+
+/* ---------- 3 柜子的体积 ---------- */
+/* 四十个人的私下看法聚在 0.5 附近（正态分布的分位数，标准差 0.15），传统的说法在 0.85。
+   和传统的距离不超过“代价 ×（0.25 + 0.75 × 随大流的比例）”的人会随大流；从所有人都随大流开始，反复算到不再变化。 */
+const PV = (() => {
+  const cdf = z => { const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2); const e = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2); return 0.5 * (1 + (z >= 0 ? e : -e)); };
+  return Array.from({ length: 40 }, (_, i) => { let a = -5, b = 5; for (let k = 0; k < 50; k++) { const m = (a + b) / 2; if (cdf(m) < (i + 0.5) / 40) a = m; else b = m; } return 0.5 + 0.15 * a; });
+})();
+function closet(c) {
+  const t = 0.85, d = PV.map(v => Math.abs(v - t)); let f = 1, conf = [];
+  for (let k = 0; k < 200; k++) { conf = d.map(x => x <= c * (0.25 + 0.75 * f)); f = conf.filter(Boolean).length / d.length; }
+  return { conf, t, vol: d.reduce((a, x, i) => a + (conf[i] ? x : 0), 0) / d.reduce((a, x) => a + x, 0) };
+}
+function draw3(svg, st) {
+  base(svg); const { conf, vol, t } = closet(st.v);
+  const X = i => 26 + i * (256 / 39), Y = v => 214 - v * 196, top = Y(t);
+  const idx = PV.map((_, i) => i).filter(i => conf[i]);
+  if (idx.length > 1) { /* 正面是心里想的和说出来的之间的空隙；上面和左面让它成为一个体积 */
+    const m = idx[0], n = idx[idx.length - 1], dx = -11, dy = -10, P = a => a.map(p => p.join(',')).join(' ');
+    S('polygon', { points: P([[X(m), top], [X(n), top], [X(n) + dx, top + dy], [X(m) + dx, top + dy]]), class: 'face', 'fill-opacity': 0.22 }, svg);
+    S('polygon', { points: P([[X(m), top], [X(m) + dx, top + dy], [X(m) + dx, Y(PV[m]) + dy], [X(m), Y(PV[m])]]), class: 'face', 'fill-opacity': 0.7 }, svg);
+    S('polygon', { points: P([[X(m), top], [X(n), top]].concat(idx.slice().reverse().map(i => [X(i), Y(PV[i])]))), class: 'face', 'fill-opacity': 0.42 }, svg);
+  }
+  S('line', { x1: 10, x2: 290, y1: top, y2: top, class: 'mute-s', 'stroke-dasharray': '4 4', 'stroke-width': 1 }, svg);
+  T(svg, 288, top - 18, '说出来的：传统的说法', 'end'); T(svg, 176, 152, '心里想的');
+  PV.forEach((v, i) => {
+    if (conf[i]) S('circle', { cx: X(i), cy: Y(v), r: 2.5, class: 'hollow', 'stroke-width': 1 }, svg);
+    S('circle', { cx: X(i), cy: conf[i] ? top : Y(v), r: 2.5, class: 'ink' }, svg);
+  });
+  return '柜子的体积 ' + pct(vol) + ' · 随大流 ' + idx.length + ' 人';
+}
+
+/* ---------- 4 以为只有自己 ---------- */
+function ignorance(speakN, seed) {
+  const r = rng(seed * 977 + 3); const N = 30; const order = shuffle([...Array(N).keys()], r);
+  const dis = new Set(order.slice(0, 18)); const speak = new Set(order.slice(0, speakN));
+  let est = 0; for (let i = 0; i < N; i++) { let s = 0; for (const d of [-3, -2, -1, 1, 2, 3]) if (speak.has((i + d + N) % N)) s++; est += s / 6; }
+  return { N, dis, speak, est: est / N, actual: 18 / N };
+}
+function draw4(svg, st) {
+  base(svg); const res = ignorance(st.v, st.seed);
+  for (let i = 0; i < res.N; i++) {
+    const a = i / res.N * Math.PI * 2 - Math.PI / 2, x = 150 + Math.cos(a) * 82, y = 84 + Math.sin(a) * 62;
+    if (!res.dis.has(i)) S('circle', { cx: x, cy: y, r: 2.8, class: 'mute' }, svg);
+    else if (res.speak.has(i)) S('circle', { cx: x, cy: y, r: 4, class: 'acc' }, svg);
+    else S('circle', { cx: x, cy: y, r: 3.6, class: 'hollow-a', 'stroke-width': 1.3 }, svg);
+  }
+  [[172, res.actual, 'mute', '实际'], [194, res.est, 'acc', '以为']].forEach(([y, v, cls, name]) => {
+    S('rect', { x: 50, y, width: 228, height: 9, class: 'axis' }, svg);
+    if (v > 0) S('rect', { x: 50, y, width: 228 * v, height: 9, class: cls }, svg);
+    T(svg, 44, y + 8, name, 'end');
+  });
+  return '实际 ' + pct(res.actual) + ' · 大家以为 ' + pct(res.est);
+}
+
+/* ---------- 5 两种显眼 ---------- */
+/* 两组各十二个人，各有一个自己觉得最显眼的地点；每个人只按自己组的显眼去选。
+   手柄不改变任何人的选择，只改变谁和谁见面。 */
+function twoGroups(seed) {
+  const r = rng(seed * 53 + 9); let a, b;
+  do { a = Math.floor(r() * 9); b = Math.floor(r() * 9); } while (Math.hypot(SP[a][0] - SP[b][0], SP[a][1] - SP[b][1]) < 110);
+  const pick = f => Array.from({ length: 12 }, () => pickW(SP.map((_, k) => Math.exp(k === f ? 7 : 1.6)), r));
+  return { a, b, A: pick(a), B: pick(b) };
+}
+function pairs5(g, v) {
+  const out = [];
+  if (v === 0) for (const G of ['A', 'B']) for (let i = 0; i < 12; i += 2) out.push([[G, i], [G, i + 1]]);
+  else for (let i = 0; i < 12; i++) out.push([['A', i], ['B', i]]);
+  return out.map(([p, q]) => ({ p, q, met: g[p[0]][p[1]] === g[q[0]][q[1]] }));
+}
+function draw5(svg, st) {
+  base(svg); const g = twoGroups(st.seed), ps = pairs5(g, st.v), home = { A: g.a, B: g.b };
+  /* 站位固定：在自己组的地点按四列三行站；去了别处的人站在那个地点旁边，去了另一组地点的人站在那一组下方、圈内 */
+  const at = ([G, i]) => { const k = g[G][i], [x, y] = SP[k]; return k === home[G] ? [x - 16.5 + (i % 4) * 11, y - 11 + Math.floor(i / 4) * 11] : k === g.a || k === g.b ? [x + (i % 3 - 1) * 8, y + 20] : [x + (G === 'A' ? -1 : 1) * (9 + (i % 3) * 9), y + (i % 2 ? 6 : -6)]; };
+  SP.forEach(([x, y], k) => { if (k !== g.a && k !== g.b) S('circle', { cx: x, cy: y, r: 3, class: 'mute-s', 'stroke-width': 0.9 }, svg); });
+  /* 组名放在圈的上、下、左、右之中不压住别的东西的一处；两种配对下位置相同 */
+  const [A, B] = [SP[g.a], SP[g.b]], len = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / len, uy = (B[1] - A[1]) / len;
+  const busy = SP.filter((_, k) => k !== g.a && k !== g.b).concat(...['A', 'B'].map(G => g[G].map((_, i) => at([G, i]))), Array.from({ length: 25 }, (_, i) => [A[0] + ux * len * i / 24, A[1] + uy * len * i / 24]));
+  const spot = ([x, y]) => [[x, y + 41], [x, y - 33], [x + 45, y + 4], [x - 45, y + 4]].filter(([a, b]) => a > 17 && a < 283 && b > 15 && b < 219)
+    .map(([a, b]) => [a, b, busy.filter(([m, n]) => Math.abs(m - a) < 17 && Math.abs(n - b + 4) < 11).length]).sort((m, n) => m[2] - n[2])[0];
+  [[g.a, '甲组', null], [g.b, '乙组', '4 3']].forEach(([k, name, dash]) => {
+    const [x, y] = SP[k], o = { cx: x, cy: y, r: 27, class: 'mute-s', 'stroke-width': 1 }; if (dash) o['stroke-dasharray'] = dash;
+    S('circle', o, svg); const [lx, ly] = spot(SP[k]); T(svg, lx, ly, name, 'middle');
+  });
+  if (st.v === 1) S('line', { x1: A[0] + ux * 27, y1: A[1] + uy * 27, x2: B[0] - ux * 27, y2: B[1] - uy * 27, class: 'mute-s', 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }, svg);
+  ps.filter(x => x.met).forEach(({ p, q }) => { const [x1, y1] = at(p), [x2, y2] = at(q); S('line', { x1, y1, x2, y2, class: 'acc-s', 'stroke-width': 3.4 }, svg); });
+  for (const G of ['A', 'B']) for (let i = 0; i < 12; i++) { const [cx, cy] = at([G, i]); S('circle', { cx, cy, r: 3.2, class: G === 'A' ? 'ink' : 'hollow', 'stroke-width': 1.1 }, svg); }
+  return '十二对人里，遇上了 ' + ps.filter(x => x.met).length + ' 对';
+}
+
+/* ---------- 6 一块牌子 ---------- */
+/* 两组的门口相隔十步，牌子立在哪里，两组就都走到哪里。 */
+function draw6(svg, st) {
+  base(svg); const G = 146, L = 62, step = 17.6, x = L + st.v * step;
+  S('line', { x1: 12, x2: 288, y1: G, y2: G, class: 'mute-s', 'stroke-width': 1 }, svg);
+  [[30, '甲组'], [242, '乙组']].forEach(([dx, name], i) => {
+    const o = { x: dx, y: G - 50, width: 28, height: 50, class: 'mute-s', 'stroke-width': 1.2 }; if (i) o['stroke-dasharray'] = '4 3';
+    S('rect', o, svg); T(svg, dx + 14, G - 57, name, 'middle').setAttribute('class', 'lbl' + ((i ? st.v > 6 : st.v < 4) ? ' under' : ''));
+  });
+  for (let i = 0; i < 10; i++) S('rect', { x: L + i * step + 1.8, y: G + 11, width: step - 3.6, height: 7, rx: 2, class: i < st.v ? 'acc' : 'hollow-a', 'stroke-width': 1.1 }, svg);
+  T(svg, 14, G + 38, '甲组走 ' + st.v + ' 步'); T(svg, 286, G + 38, '乙组走 ' + (10 - st.v) + ' 步', 'end');
+  S('line', { x1: x, x2: x, y1: G, y2: G - 72, class: 'ink-s', 'stroke-width': 2 }, svg);
+  S('rect', { x: x - 37, y: G - 100, width: 74, height: 28, rx: 3, class: 'hollow-a', 'stroke-width': 1.6 }, svg);
+  T(svg, x, G - 82, '在这里见面', 'middle').setAttribute('class', 'lbl lbl-a');
+  for (let i = 0; i < 4; i++) { S('circle', { cx: x - 8 - i * 9.5, cy: G - 5, r: 4, class: 'ink' }, svg); S('circle', { cx: x + 8 + i * 9.5, cy: G - 5, r: 4, class: 'hollow', 'stroke-width': 1.1 }, svg); }
+  return '甲组多走 ' + st.v + ' 步 · 乙组多走 ' + (10 - st.v) + ' 步';
+}
+
+/* ---------- 7 差一级台阶 ---------- */
+function cascade(th) { const sorted = th.slice().sort((a, b) => a - b); let n = 0; for (;;) { const m = sorted.filter(t => t <= n).length; if (m === n) return n; n = m; } }
+/* 二十级台阶，第 i 级上的人要看到 i 个人行动才行动。换掉第 k 级的人以后，那一级升到和下一级一样高，中间就缺了一级。 */
+function draw7(svg, st) {
+  base(svg); const N = 20, th = Array.from({ length: N }, (_, i) => i), k = [null, 1, 10][st.v]; if (k !== null) th[k] = k + 1;
+  const n = cascade(th), w = 13.4, G = 212, X = i => 16 + i * w, Y = t => G - 9 - t * 7.9;
+  const block = (a, b) => { let d = 'M' + X(a) + ' ' + G; for (let i = a; i < b; i++) d += 'V' + Y(th[i]) + 'H' + X(i + 1); return d + 'V' + G + 'Z'; };
+  if (n < N) S('path', { d: block(n, N), class: 'off', 'fill-opacity': 0.6 }, svg);
+  S('path', { d: block(0, n), class: 'face', 'fill-opacity': 0.42 }, svg);
+  S('path', { d: 'M' + X(0) + ' ' + G + th.map((t, i) => 'V' + Y(t) + 'H' + X(i + 1)).join(''), class: 'mute-s', 'stroke-width': 1 }, svg);
+  th.forEach((t, i) => S('circle', { cx: X(i) + w / 2, cy: Y(t) - 6.5, r: 4.2, class: i < n ? 'acc' : 'hollow', 'stroke-width': 1 }, svg));
+  if (k !== null) {
+    S('line', { x1: X(k), x2: X(k + 1), y1: Y(k), y2: Y(k), class: 'ink-s', 'stroke-width': 1.6, 'stroke-dasharray': '3 2.2' }, svg);
+    const x = X(k) + w / 2, y = Y(th[k]) - 15; S('line', { x1: x, x2: x, y1: y, y2: y - 26, class: 'ink-s tag', 'stroke-width': 1 }, svg);
+    T(svg, k === 1 ? x - 4 : x + 4, y - 32, '第 ' + (k + 1) + ' 级缺了', k === 1 ? 'start' : 'end');
+  }
+  return '行动了 ' + n + ' 人 · 平均阈值 ' + mean(th).toFixed(2);
+}
+
+/* ---------- 8 一个同伴 ---------- */
+/* 上半是阿施实验的一道题：标准线 8 英寸，三条比较线 6.25、8、6.75 英寸；下半是一百次判断。 */
+function draw8(svg, st) {
+  base(svg); const wrong = st.v === 0 ? 37 : 5, G = 88, u = 8.6, X = [152, 201, 250];
+  S('line', { x1: 60, x2: 60, y1: G, y2: G - 8 * u, class: 'ink-s', 'stroke-width': 3 }, svg); T(svg, 60, G + 16, '标准', 'middle');
+  S('line', { x1: 106, x2: 106, y1: 18, y2: G + 34, class: 'axis' }, svg);
+  [6.25, 8, 6.75].forEach((h, i) => { S('line', { x1: X[i], x2: X[i], y1: G, y2: G - h * u, class: 'ink-s', 'stroke-width': 3 }, svg); T(svg, X[i], G + 16, String(i + 1), 'middle'); });
+  T(svg, 60, G + 33, '其他人答', 'middle');
+  for (let i = 0; i < 6 - st.v; i++) S('circle', { cx: X[0] - 9.5 + (i % 3) * 9.5, cy: G + 24 + Math.floor(i / 3) * 9.5, r: 3.6, class: 'mute' }, svg);
+  if (st.v === 1) S('circle', { cx: X[1], cy: G + 24, r: 3.6, class: 'mute' }, svg);
+  T(svg, 20, 149, '一百次判断');
+  for (let i = 0; i < 100; i++) S('circle', { cx: 24 + Math.floor(i / 4) * 10.5, cy: 164 + (i % 4) * 11.5, r: 3.7, class: i < wrong ? 'acc' : 'hollow', 'stroke-width': 0.9 }, svg);
+  return '一百次里，约 ' + wrong + ' 次跟着说错';
+}
+
+/* ---------- 9 皇帝的新衣 ---------- */
+/* 规则只有一条：听到了，并且知道别人也听到了，才开口。方框里的人知道彼此都听到了。 */
+function speakers(boxes) { return boxes.reduce((n, b) => n + (b.length > 1 ? b.length : 0), 0); }
+function draw9(svg, st) {
+  base(svg); const pos = Array.from({ length: 20 }, (_, i) => [46 + (i % 5) * 52, 43.5 + Math.floor(i / 5) * 46]);
+  const boxes = st.v === 0 ? pos.map((_, i) => [i]) : [pos.map((_, i) => i)], said = speakers(boxes);
+  boxes.forEach(b => { const xs = b.map(i => pos[i][0]), ys = b.map(i => pos[i][1]), x = Math.min(...xs) - 20, y = Math.min(...ys) - 17;
+    S('rect', { x, y, width: Math.max(...xs) + 20 - x, height: Math.max(...ys) + 17 - y, rx: 7, class: st.v ? 'acc-s' : 'mute-s', 'stroke-width': st.v ? 1.8 : 0.9 }, svg); });
+  pos.forEach(([cx, cy]) => { S('circle', { cx, cy, r: 8, class: said ? 'ink' : 'hollow', 'stroke-width': 1.2 }, svg); if (!said) S('circle', { cx, cy, r: 2.6, class: 'ink' }, svg); });
+  if (st.v === 1) S('circle', { cx: 150, cy: 112.5, r: 5.5, class: 'acc' }, svg), T(svg, 176, 116.5, '孩子', 'middle').setAttribute('class', 'lbl lbl-a');
+  return '听到的 20 人 · 开口的 ' + said + ' 人';
+}
+
+/* ---------- 10 河流的分叉 ---------- */
+function hk(eps, seed) {
+  const r = rng((seed + 1) * 389 + 1); let x = Array.from({ length: 40 }, () => r()).sort((a, b) => a - b); const hist = [x];
+  for (let t = 0; t < 20; t++) { x = x.map(v => mean(x.filter(u => Math.abs(u - v) <= eps))); hist.push(x); }
+  const ends = [[0]]; for (let i = 1; i < x.length; i++) if (x[i] - x[i - 1] > 0.01) ends.push([i]); else ends[ends.length - 1].push(i);
+  return { hist, ends };
+}
+/* 位置相同的人并排放，每条线占 gap 宽，所以河的宽度就是人数；先后次序不变，线不会交叉。 */
+function spread(ys, gap) {
+  const b = []; ys.forEach((y, i) => { b.push({ s: y - i * gap, n: 1 }); while (b.length > 1 && b[b.length - 2].s / b[b.length - 2].n >= b[b.length - 1].s / b[b.length - 1].n) { const q = b.pop(), p = b[b.length - 1]; p.s += q.s; p.n += q.n; } });
+  const out = []; b.forEach(p => { for (let j = 0; j < p.n; j++) out.push(p.s / p.n + out.length * gap); }); return out;
+}
+function draw10(svg, st) {
+  base(svg); const { hist, ends } = hk(st.v, st.seed), gap = 1.8, L = hist.length - 1;
+  const X = t => 8 + 252 * (1 - Math.pow(0.76, t)) / (1 - Math.pow(0.76, L));
+  const Y = hist.map(x => spread(x.map(v => 20 + v * 185), gap));
+  for (let i = 0; i < hist[0].length; i++) {
+    let d = 'M' + X(0) + ' ' + Y[0][i].toFixed(2);
+    for (let t = 1; t <= L; t++) { const m = ((X(t - 1) + X(t)) / 2).toFixed(2); d += 'C' + m + ' ' + Y[t - 1][i].toFixed(2) + ' ' + m + ' ' + Y[t][i].toFixed(2) + ' ' + X(t).toFixed(2) + ' ' + Y[t][i].toFixed(2); }
+    S('path', { d, class: 'river', 'stroke-width': gap + 0.25 }, svg);
+  }
+  let last = -99; ends.forEach(e => { const y = mean(e.map(i => Y[L][i])) + 4; if (y - last > 11) { T(svg, 293, y, e.length + ' 人', 'end'); last = y; } });
+  return '最后 ' + ends.length + ' 条河';
+}
+
+/* ---------- 展室内容 ---------- */
+const GROUPS = [['形成', '约定怎样出现'], ['隐藏', '它怎样让人沉默'], ['相遇', '不同的人怎样相遇'], ['改变', '它怎样改变']];
+const ATLAS = 'https://icelos2027.github.io/queer-theory-atlas/';
+const ROOMS = [
+  { g: 0, title: '谢林点的形成', core: '没有人商量，一个地点因为“大家猜大家会去”而成了焦点。',
+    legend: '同心圈越多，这个地点越显眼。小点是这一轮去那里的人。',
+    ctl: { type: 'range', label: '时间：第几轮', min: 0, max: 12, step: 1, def: 0, mini: 9, fmt: v => '第 ' + v + ' 轮' }, step: true, reseed: true, draw: draw1,
+    more: ['每一轮，四十个人各自挑一个地点，越显眼的地点越容易被挑中；每一轮结束，去的人越多的地点，下一轮就越显眼一点。没有人和别人商量，也没有哪个地点本来就更好。',
+      '开始时的小小偶然被一轮轮放大，最后所有人都去同一个地方。换一群人，山峰往往长在另一个地点。焦点之所以是焦点，是因为大家都这样预期。',
+      '社会里的许多常识也是这样形成的：几点到算准时，聚会穿什么，哪种说法算礼貌。身在其中的人觉得理所当然，它们其实是一次次相互猜测沉淀下来的结果。'],
+    src: '托马斯·谢林《冲突的策略》（1960）；大卫·刘易斯《约定》（1969）。' },
+  { g: 0, title: '规矩能传几代', core: '一个完全任意的规矩，可以在人员更替中传下去，但会慢慢回到人们自己的判断。',
+    legend: '灰点是组里每个人的估计，线是组里的平均，虚线是一个人独自估计时的水平。',
+    ctl: { type: 'seg', label: '每一代换掉几个人', options: ['1 个', '2 个', '3 个', '4 个（全部）'], def: 0 }, reseed: true, draw: draw2,
+    more: ['光点实验里，人们在暗室中估计一个静止的光点“移动”了多远。实验者先安排一组人一起报出一个夸张的数，再把组员一个一个换成新人。新人向组里看齐，又带一点自己的判断，于是这个任意的标准传了好几代，才慢慢回到一个人独自估计时的水平。',
+      '每代换的人越少，新人能看齐的老成员越多，规矩活得越久。全部换掉时，没有人可以看齐，下一代就回到各自的判断。',
+      '“我们一直是这样做的”说的就是这种传递：一条规矩可以比定下它的理由活得更久。'],
+    src: '穆扎费尔·谢里夫的光点实验（1936）；罗伯特·雅各布斯、唐纳德·坎贝尔（1961）。' },
+  { g: 1, title: '柜子的体积', core: '私下的想法和公开说的话之间的空隙，会在某个代价上突然变大。',
+    legend: '一共四十个人。空心圈是心里想的，实心点是说出来的；两者之间的空隙合起来，就是柜子。',
+    ctl: { type: 'range', label: '说真话的代价', min: 0, max: 0.8, step: 0.01, def: 0.4, mini: 0.6, fmt: v => v.toFixed(2) }, draw: draw3,
+    more: ['每个人心里有自己的看法，说出口的却可能是传统的说法。一个人什么时候随大流？当说真话的不适还没有超过和周围不一致的代价时。这个代价又随随大流的人数增加：周围随大流的人越多，开口越难。',
+      '所以体积的变化不均匀。代价从 0 升到 0.54，随大流的只有 7 个人，体积不到一成；再升 0.01，随大流的人变成 31 个，体积超过六成。每多一个人沉默，其他人开口就更难一点，这些变化接连发生，就成了一次突变。拖动手柄时，留意它出现的位置。',
+      '塞奇威克说，柜子不只是一个人的秘密，也是周围的人“知道而装作不知道”的结构。这一间只量了其中一样东西：说出来的和心里想的之间，一共差了多少。'],
+    src: '蒂穆尔·库兰《私下的真实，公开的谎言》（1995）。', link: ['在《酷儿理论群像》里读“柜子”', ATLAS + '#/c/closet'] },
+  { g: 1, title: '以为只有自己', core: '大多数人私下不同意，却都以为自己是少数。',
+    legend: '灰点：同意传统的人。空心圈：私下不同意但没说的人。实心点：说出口的人。每个人只看得见身边六个人。',
+    ctl: { type: 'range', label: '说出不同意的人数', min: 0, max: 18, step: 1, def: 2, fmt: v => v + ' / 18' }, reseed: true, draw: draw4,
+    more: ['圈上一共三十个人，其中十八个人私下不同意传统的说法。每个人只看得见身边六个人说了什么，而大多数不同意的人选择沉默。于是每个人从自己看到的情况推断：不同意的人很少，我大概是少数。',
+      '每多一个人说出口，他身边六个人的估计就会上升。拖动手柄，可以看到“以为”的横条一点点接近“实际”的那条。两条横条之间的差距，就是多元无知。',
+      '这一间只改变一件事：说出口的人数。没有人改变自己的想法，变的只是别人能看见什么。'],
+    src: '丹尼尔·卡茨、弗洛伊德·奥尔波特（1931）；德博拉·普伦蒂斯、戴尔·米勒关于校园饮酒的调查（1993）。' },
+  { g: 2, title: '两种显眼', core: '两群人觉得显眼的东西不同，困难出在两群人之间，而不在任何一方。',
+    legend: '实心的是甲组，空心的是乙组，每个人都站在自己选的地点。粗线连着遇上的两个人；虚线表示两组人要互相见面。',
+    ctl: { type: 'seg', label: '每个人要和谁见面', options: ['同组的人', '另一组的人'], def: 0, mini: 1 }, reseed: true, draw: draw5,
+    more: ['第 1 间里，所有人共享同一套显眼。这一间有两组人，甲组觉得一个地点最显眼，乙组觉得另一个地点最显眼。每个人都要和另一个人见面，事先不能商量，只能去自己觉得最显眼的地点。',
+      '切换手柄时，没有任何人改变选择，变的只是谁和谁见面。和同组的人见面，大多能遇上；和另一组的人见面，几乎都遇不上。两组都没有推理错误，各自都在合理地猜，只是依据的东西不同。',
+      '自闭症研究里的“双重共情问题”说的就是这件事：沟通困难出现在两种人之间，而不是某一方的缺陷。', '实验证据还不一致。2020 年的一个实验里，自闭症者之间、非自闭症者之间传递信息一样好，混合的组最差；2025 年同一批研究者用 311 人重做，混合的组并不更差。两次都成立的是：自闭症者之间传递信息的能力，不比非自闭症者之间差。'],
+    src: '达米安·米尔顿（2012）；凯瑟琳·克朗普顿等（2020、2025）。' },
+  { g: 2, title: '一块牌子', core: '把默契说出来，代价就可以由两边分担。',
+    legend: '两扇门是两组人各自习惯去的地方，相隔十步。下面的格子是走过的步数：实心的由甲组走，空心的由乙组走。',
+    ctl: { type: 'range', label: '牌子立在哪里', min: 0, max: 10, step: 1, def: 0, mini: 4, fmt: v => v === 0 ? '甲组门口' : v === 10 ? '乙组门口' : v === 5 ? '正中间' : v < 5 ? '靠近甲组' : '靠近乙组' }, draw: draw6,
+    more: ['接着上一间：两组觉得显眼的地方不同，跨组的人遇不上。立一块牌子，把在哪里见面写出来，所有人就都不用猜了。',
+      '牌子立在甲组门口时，甲组一步也不用多走，十步全由乙组走。没有牌子、只靠乙组去学甲组的习惯时，也是这样分配的，而且还会猜错。日常里，这对应少数一方的伪装，和对隐性规则的学习。',
+      '把牌子往中间挪，两组各走一段。总共还是十步，变的是由谁来走。明确的约定、固定的名字、可以预期的流程，都是这样的牌子：它们让人不用猜，也让“立在哪里”变成一件可以商量的事。'],
+    src: '罗伯特·奥曼的相关均衡（1974）：一个大家都看得见的信号，可以让人们不用互相猜测就协调一致。步数是示意。' },
+  { g: 3, title: '差一级台阶', core: '同一群人，差一个人，结果完全不同。',
+    legend: '每一级上站着一个人，越高的人要看到越多人先行动，自己才行动。实心的是最后行动了的人。',
+    ctl: { type: 'seg', label: '换掉台阶上的一个人', options: ['不换', '换掉第 2 级', '换掉第 11 级'], def: 0, mini: 2 }, draw: draw7,
+    more: ['每个人都有一个阈值：要看到多少人先行动，自己才会跟上。阈值为 0 的人不用看别人就会行动；阈值为 1 的人看到一个人行动就会跟上，依此类推。',
+      '完整的台阶上，阈值 0 的人带动阈值 1 的人，阈值 1 的人带动阈值 2 的人，一级接一级，二十个人全部行动。把第 2 级上阈值为 1 的人换成阈值为 2 的人，第一个人行动以后就没有人跟上。换掉第 11 级的人，链条停在第 10 个人。',
+      '几群人的平均阈值几乎一样，从外面看是同样的人，结果却完全不同。所以只看一群人平均的态度，很难预测会不会发生集体行动。'],
+    src: '马克·格兰诺维特《集体行为的阈值模型》（1978），台阶的例子出自这篇论文，原文用的是一百个人。' },
+  { g: 3, title: '一个同伴', core: '只要身边有一个人和你一样，跟着说错的次数就少得多。',
+    legend: '上面是一道题：1、2、3 里哪一条和标准线一样长。灰点是其他六个人的回答。下面每个圈是一次判断，实心的是跟着说错的。',
+    ctl: { type: 'seg', label: '其他人里有没有人答对', options: ['没有', '有一个'], def: 0 }, draw: draw8,
+    more: ['阿施的实验里，参与者和几个人一起比较线段的长短。其他人都是实验者安排的，他们故意一致地说出一个明显错误的答案。大约三分之一的判断里，参与者跟着说错了。',
+      '当安排的人里有一个始终说出正确答案时，跟着说错的比例降到约二十分之一。其余的人仍然一致地答错，这个同伴也没有说服谁；只是现在，看见第 2 条线一样长的人不再只有自己。',
+      '这一间不是模拟，次数取自阿施报告的比例。'],
+    src: '所罗门·阿施的线段实验（1951、1956）。', note: '线段的长短是示意，次数是实验数据。' },
+  { g: 3, title: '皇帝的新衣', core: '大家都知道，和大家都知道大家都知道，不一样。',
+    legend: '每个圈是一个人，圈里的小点表示听到了，涂满表示开口说了。同一个方框里的人，知道彼此都听到了。',
+    ctl: { type: 'seg', label: '同一句话怎样传到每个人耳朵里', options: ['挨个悄悄告诉', '孩子当众说'], def: 0, mini: 1 }, draw: draw9,
+    more: ['每个人都看得见皇帝没穿衣服，却不知道别人是不是也这样看。现在让同一句话用两种方式传到二十个人的耳朵里。',
+      '挨个悄悄告诉时，二十个人都听到了，但每个人只知道自己听到了，不知道别人有没有听到。第一个开口的人要冒很大的风险，所以没有人开口。',
+      '孩子当众说时，听到的还是这二十个人，听到的还是这一句话。不同的是，每个人都看见别人也听到了，也知道别人看见自己听到了。这就是共同知识。有了它，开口不再危险，所有人同时开口。',
+      '公开的仪式、游行、当众的宣告，常常起的就是这种作用：它们不一定传递新的信息，而是让大家知道彼此都知道。这一间按一条规则推出：听到了，并且知道别人也听到了，才开口。'],
+    src: '大卫·刘易斯（1969）；罗伯特·奥曼（1976）；崔硕庸《理性的仪式》（2001）。' },
+  { g: 3, title: '河流的分叉', core: '最后是一个共识还是几个阵营，取决于人们愿意听多远的意见。',
+    legend: '每条细线是一个人的观点，左边是开始，右边是最后。线并到一起，河就变宽；数字是这条河里有多少人。',
+    ctl: { type: 'range', label: '愿意听多远：只听相差多少以内的人', min: 0.05, max: 0.4, step: 0.01, def: 0.12, fmt: v => v.toFixed(2) }, reseed: true, draw: draw10,
+    more: ['四十个人各有一个观点。每一步，每个人把自己的观点调整为和自己相差不远的那些人的平均。愿意听多远，就是这个“不远”的范围。',
+      '愿意听得远时，每个人都听得到足够多不同的人，观点慢慢汇成一条河。只听和自己相近的人时，人们先在附近聚成小团，小团之间的距离超过了愿意听的范围，于是不再靠近，最后成了几条并行的河。听的距离缩短一半，最后的条数大约多一倍。',
+      '这个结果可以和哈贝马斯、墨菲的争论放在一起看：共识需要人们愿意听远处的声音；做不到时，结局可能是长期并存的几个阵营。'],
+    src: '赖纳·赫格塞尔曼、乌尔里希·克劳斯的有界信任模型（2002）。' }
+];
+ROOMS.forEach((r, i) => { r.n = i + 1; });
+
+/* ---------- 状态与偏好 ---------- */
+const ST = {}; ROOMS.forEach(r => { ST[r.n] = { v: r.ctl.def, seed: 1 }; });
+const PREF_KEY = 'mq-prefs'; let prefs = { pal: 'oat', size: 'm' };
+try { Object.assign(prefs, JSON.parse(localStorage.getItem(PREF_KEY) || '{}')); } catch (e) {}
+function applyPrefs() { document.documentElement.setAttribute('data-palette', prefs.pal); document.documentElement.setAttribute('data-size', prefs.size); try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) {} }
+applyPrefs();
+
+/* ---------- 页面 ---------- */
+const view = document.getElementById('view'), crumb = document.getElementById('crumb');
+function home() {
+  crumb.textContent = '十间展室';
+  let h = '<div class="home"><div style="display:flex;flex-direction:column;gap:12px"><h1>默契的形状</h1>'
+    + '<p class="lead">十间小展室，每间只讲一件关于共识和规范的事。拖动或点选图下面的手柄，画面会跟着变。</p>'
+    + '<p class="note">第 8 间的次数取自实验，其余画面都是示意，不是测量：模型和参数都经过简化，只用来让一个现象出现。相关的人物和概念，可以在<a href="' + ATLAS + '">《酷儿理论群像》</a>里读到。</p></div>';
+  GROUPS.forEach(([name, note], g) => {
+    h += '<section class="group"><div class="group-h"><h2>' + name + '</h2><span>' + note + '</span></div>';
+    h += '<div class="cards">' + ROOMS.filter(r => r.g === g).map(r => '<a class="card" href="#room-' + r.n + '"><svg data-mini="' + r.n + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"></svg><span class="t">' + r.n + '　' + r.title + '</span><span class="c">' + r.core + '</span></a>').join('') + '</div></section>';
+  });
+  h += '<section class="group"><div class="group-h"><h2>阅读设置</h2><span>只保存在这台设备上</span></div><div class="prefs" style="padding-top:10px">'
+    + '<div class="pref"><span id="lbl-pal">配色</span><div class="seg" role="group" aria-labelledby="lbl-pal"><button type="button" id="pal-oat" data-pal="oat">燕麦</button><button type="button" id="pal-dusk" data-pal="dusk">暮紫</button></div></div>'
+    + '<div class="pref"><span id="lbl-size">字号</span><div class="seg" role="group" aria-labelledby="lbl-size"><button type="button" id="size-m" data-size="m">标准</button><button type="button" id="size-l" data-size="l">大</button><button type="button" id="size-xl" data-size="xl">特大</button></div></div>'
+    + '<div class="pref"><span>深浅</span><span class="note">跟随手机或电脑的深色模式设置。</span></div></div></section></div>';
+  view.innerHTML = h;
+  view.querySelectorAll('[data-mini]').forEach(e => { const r = ROOMS[e.dataset.mini - 1]; r.draw(e, { v: r.ctl.mini === undefined ? r.ctl.def : r.ctl.mini, seed: 1 }); });
+  const btns = view.querySelectorAll('[data-pal], [data-size]');
+  const mark = () => btns.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.pal || b.dataset.size) === (b.dataset.pal ? prefs.pal : prefs.size))));
+  btns.forEach(b => b.addEventListener('click', () => { if (b.dataset.pal) prefs.pal = b.dataset.pal; else prefs.size = b.dataset.size; applyPrefs(); mark(); }));
+  mark();
+}
+
+function room(n) {
+  const r = ROOMS[n - 1]; if (!r) return home();
+  const st = ST[n]; const c = r.ctl; const prev = ROOMS[n - 2], next = ROOMS[n];
+  crumb.textContent = GROUPS[r.g][0] + ' · ' + n + ' / ' + ROOMS.length;
+  let ctl = '<div class="ctl"><div class="ctl-h"><span id="lbl-' + n + '">' + c.label + '</span>' + (c.type === 'range' ? '<span class="val" id="val-' + n + '"></span>' : '') + '</div>';
+  if (c.type === 'range') ctl += '<input type="range" id="ctl-' + n + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + st.v + '" aria-labelledby="lbl-' + n + '">';
+  else ctl += '<div class="seg" role="group" aria-labelledby="lbl-' + n + '">' + c.options.map((o, i) => '<button type="button" id="seg-' + n + '-' + i + '" data-i="' + i + '">' + o + '</button>').join('') + '</div>';
+  const btns = []; if (r.step) btns.push('<button type="button" class="btn" id="step-' + n + '">前进一轮</button>'); if (r.reseed) btns.push('<button type="button" class="btn" id="seed-' + n + '">换一群人</button>');
+  if (btns.length) ctl += '<div class="btns">' + btns.join('') + '</div>';
+  ctl += '</div>';
+  const more = r.more.map(p => '<p>' + p + '</p>').join('') + '<p class="src">依据：' + r.src + '</p>' + (r.link ? '<p class="src"><a href="' + r.link[1] + '">' + r.link[0] + '</a></p>' : '') + '<p class="src">' + (r.note || '这是示意，不是测量。') + '</p>';
+  view.innerHTML = '<article class="room">'
+    + '<h1>' + r.title + '</h1><p class="core">' + r.core + '</p>'
+    + '<figure class="stage"><svg id="stage" viewBox="0 0 ' + W + ' ' + H + '" role="img"></svg><figcaption class="legend">' + r.legend + '</figcaption></figure>'
+    + '<p class="readout" id="readout"></p>' + ctl
+    + '<details class="more" id="more-' + n + '"><summary>多说一点</summary><div class="more-body">' + more + '</div></details>'
+    + '<nav class="pager" aria-label="翻页">' + (prev ? '<a href="#room-' + prev.n + '"><span class="k">上一间</span>' + prev.title + '</a>' : '<span></span>')
+    + '<a class="mid" href="#rooms">目录</a>' + (next ? '<a class="next" href="#room-' + next.n + '"><span class="k">下一间</span>' + next.title + '</a>' : '<span></span>') + '</nav></article>';
+  const svg = document.getElementById('stage'), ro = document.getElementById('readout');
+  function redraw() {
+    const text = r.draw(svg, st); ro.textContent = text; svg.setAttribute('aria-label', r.title + '：' + text);
+    if (c.type === 'range') { document.getElementById('val-' + n).textContent = c.fmt(st.v); document.getElementById('ctl-' + n).value = st.v; }
+    else view.querySelectorAll('[data-i]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === st.v)));
+  }
+  if (c.type === 'range') document.getElementById('ctl-' + n).addEventListener('input', e => { st.v = +e.target.value; redraw(); });
+  else view.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { st.v = +b.dataset.i; redraw(); }));
+  if (r.step) document.getElementById('step-' + n).addEventListener('click', () => { st.v = Math.min(c.max, st.v + 1); redraw(); });
+  if (r.reseed) document.getElementById('seed-' + n).addEventListener('click', () => { st.seed += 1; redraw(); });
+  redraw();
+}
+
+let atHome = false, homeY = 0;
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+function render() {
+  const m = location.hash.match(/^#(?:room-|\/r\/)(\d+)$/);
+  /* 从展室回到目录时，停在离开目录时的位置 */
+  if (atHome) homeY = window.scrollY;
+  atHome = !m;
+  if (m) room(+m[1]); else home();
+  window.scrollTo(0, m ? 0 : homeY);
+}
+window.addEventListener('hashchange', render);
+/* 页面更新时保留每间手柄的位置 */
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ st: ST }));
+const boot = d => { if (d && d.st) ROOMS.forEach(r => { const o = d.st[r.n]; if (o) { ST[r.n].v = Math.min(r.ctl.max === undefined ? r.ctl.options.length - 1 : r.ctl.max, o.v); ST[r.n].seed = o.seed; } }); render(); };
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+</script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>
